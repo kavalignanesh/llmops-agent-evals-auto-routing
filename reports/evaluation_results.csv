@@ -1,0 +1,61 @@
+policy,task_id,prompt,tier,model,answer,tools_used,step_count,answer_correct,tool_use_correct,steps_correct,passed,estimated_cost_usd
+always-cheap,math-easy-01,Calculate 6 * 7.,cheap,mock-cheap,42,calculator,3,True,True,True,True,1e-05
+always-cheap,math-easy-02,Calculate 8 * 9.,cheap,mock-cheap,72,calculator,3,True,True,True,True,1e-05
+always-cheap,math-easy-03,Calculate 12 * 4.,cheap,mock-cheap,48,calculator,3,True,True,True,True,1.05e-05
+always-cheap,math-easy-04,Calculate 15 * 3.,cheap,mock-cheap,45,calculator,3,True,True,True,True,1.05e-05
+always-cheap,math-easy-05,Calculate 11 * 11.,cheap,mock-cheap,121,calculator,3,True,True,True,True,1.15e-05
+always-cheap,math-easy-06,Calculate 14 * 5.,cheap,mock-cheap,70,calculator,3,True,True,True,True,1.05e-05
+always-cheap,math-easy-07,Calculate 18 * 2.,cheap,mock-cheap,36,calculator,3,True,True,True,True,1.05e-05
+always-cheap,math-easy-08,Calculate 9 * 13.,cheap,mock-cheap,117,calculator,3,True,True,True,True,1.05e-05
+always-cheap,math-easy-09,Calculate 21 * 4.,cheap,mock-cheap,84,calculator,3,True,True,True,True,1.05e-05
+always-cheap,math-easy-10,Calculate 25 * 4.,cheap,mock-cheap,100,calculator,3,True,True,True,True,1.05e-05
+always-cheap,lookup-easy-01,Find the price for product P001.,cheap,mock-cheap,$49.99,product_lookup,3,True,True,True,True,1.6e-05
+always-cheap,lookup-easy-02,Find the stock for product P002.,cheap,mock-cheap,30 units,product_lookup,3,True,True,True,True,1.6e-05
+always-cheap,lookup-easy-03,Find the price for product P003.,cheap,mock-cheap,$199.99,product_lookup,3,True,True,True,True,1.6e-05
+always-cheap,lookup-easy-04,Find the stock for product P004.,cheap,mock-cheap,50 units,product_lookup,3,True,True,True,True,1.6e-05
+always-cheap,lookup-easy-05,Find the price for product P005.,cheap,mock-cheap,$79.00,product_lookup,3,True,True,True,True,1.6e-05
+always-cheap,math-hard-01,Analyze carefully: calculate 32 * 17 before answering.,cheap,mock-cheap,Unable to solve with the selected tier.,,2,False,False,True,False,2.5e-05
+always-cheap,math-hard-02,Analyze carefully: calculate 46 * 23 before answering.,cheap,mock-cheap,Unable to solve with the selected tier.,,2,False,False,True,False,2.5e-05
+always-cheap,math-hard-03,Analyze carefully: calculate 125 * 16 before answering.,cheap,mock-cheap,Unable to solve with the selected tier.,,2,False,False,True,False,2.5e-05
+always-cheap,math-hard-04,Analyze carefully: calculate 87 * 34 before answering.,cheap,mock-cheap,Unable to solve with the selected tier.,,2,False,False,True,False,2.5e-05
+always-cheap,math-hard-05,Analyze carefully: calculate 209 * 15 before answering.,cheap,mock-cheap,Unable to solve with the selected tier.,,2,False,False,True,False,2.5e-05
+always-strong,math-easy-01,Calculate 6 * 7.,strong,mock-strong,42,calculator,3,True,True,True,True,2e-05
+always-strong,math-easy-02,Calculate 8 * 9.,strong,mock-strong,72,calculator,3,True,True,True,True,2e-05
+always-strong,math-easy-03,Calculate 12 * 4.,strong,mock-strong,48,calculator,3,True,True,True,True,2.1e-05
+always-strong,math-easy-04,Calculate 15 * 3.,strong,mock-strong,45,calculator,3,True,True,True,True,2.1e-05
+always-strong,math-easy-05,Calculate 11 * 11.,strong,mock-strong,121,calculator,3,True,True,True,True,2.3e-05
+always-strong,math-easy-06,Calculate 14 * 5.,strong,mock-strong,70,calculator,3,True,True,True,True,2.1e-05
+always-strong,math-easy-07,Calculate 18 * 2.,strong,mock-strong,36,calculator,3,True,True,True,True,2.1e-05
+always-strong,math-easy-08,Calculate 9 * 13.,strong,mock-strong,117,calculator,3,True,True,True,True,2.1e-05
+always-strong,math-easy-09,Calculate 21 * 4.,strong,mock-strong,84,calculator,3,True,True,True,True,2.1e-05
+always-strong,math-easy-10,Calculate 25 * 4.,strong,mock-strong,100,calculator,3,True,True,True,True,2.1e-05
+always-strong,lookup-easy-01,Find the price for product P001.,strong,mock-strong,$49.99,product_lookup,3,True,True,True,True,3.2e-05
+always-strong,lookup-easy-02,Find the stock for product P002.,strong,mock-strong,30 units,product_lookup,3,True,True,True,True,3.2e-05
+always-strong,lookup-easy-03,Find the price for product P003.,strong,mock-strong,$199.99,product_lookup,3,True,True,True,True,3.2e-05
+always-strong,lookup-easy-04,Find the stock for product P004.,strong,mock-strong,50 units,product_lookup,3,True,True,True,True,3.2e-05
+always-strong,lookup-easy-05,Find the price for product P005.,strong,mock-strong,$79.00,product_lookup,3,True,True,True,True,3.2e-05
+always-strong,math-hard-01,Analyze carefully: calculate 32 * 17 before answering.,strong,mock-strong,544,calculator,3,True,True,True,True,5e-05
+always-strong,math-hard-02,Analyze carefully: calculate 46 * 23 before answering.,strong,mock-strong,1058,calculator,3,True,True,True,True,5e-05
+always-strong,math-hard-03,Analyze carefully: calculate 125 * 16 before answering.,strong,mock-strong,2000,calculator,3,True,True,True,True,5e-05
+always-strong,math-hard-04,Analyze carefully: calculate 87 * 34 before answering.,strong,mock-strong,2958,calculator,3,True,True,True,True,5e-05
+always-strong,math-hard-05,Analyze carefully: calculate 209 * 15 before answering.,strong,mock-strong,3135,calculator,3,True,True,True,True,5e-05
+router,math-easy-01,Calculate 6 * 7.,cheap,mock-cheap,42,calculator,3,True,True,True,True,1e-05
+router,math-easy-02,Calculate 8 * 9.,cheap,mock-cheap,72,calculator,3,True,True,True,True,1e-05
+router,math-easy-03,Calculate 12 * 4.,cheap,mock-cheap,48,calculator,3,True,True,True,True,1.05e-05
+router,math-easy-04,Calculate 15 * 3.,cheap,mock-cheap,45,calculator,3,True,True,True,True,1.05e-05
+router,math-easy-05,Calculate 11 * 11.,cheap,mock-cheap,121,calculator,3,True,True,True,True,1.15e-05
+router,math-easy-06,Calculate 14 * 5.,cheap,mock-cheap,70,calculator,3,True,True,True,True,1.05e-05
+router,math-easy-07,Calculate 18 * 2.,cheap,mock-cheap,36,calculator,3,True,True,True,True,1.05e-05
+router,math-easy-08,Calculate 9 * 13.,cheap,mock-cheap,117,calculator,3,True,True,True,True,1.05e-05
+router,math-easy-09,Calculate 21 * 4.,cheap,mock-cheap,84,calculator,3,True,True,True,True,1.05e-05
+router,math-easy-10,Calculate 25 * 4.,cheap,mock-cheap,100,calculator,3,True,True,True,True,1.05e-05
+router,lookup-easy-01,Find the price for product P001.,cheap,mock-cheap,$49.99,product_lookup,3,True,True,True,True,1.6e-05
+router,lookup-easy-02,Find the stock for product P002.,cheap,mock-cheap,30 units,product_lookup,3,True,True,True,True,1.6e-05
+router,lookup-easy-03,Find the price for product P003.,cheap,mock-cheap,$199.99,product_lookup,3,True,True,True,True,1.6e-05
+router,lookup-easy-04,Find the stock for product P004.,cheap,mock-cheap,50 units,product_lookup,3,True,True,True,True,1.6e-05
+router,lookup-easy-05,Find the price for product P005.,cheap,mock-cheap,$79.00,product_lookup,3,True,True,True,True,1.6e-05
+router,math-hard-01,Analyze carefully: calculate 32 * 17 before answering.,strong,mock-strong,544,calculator,3,True,True,True,True,5e-05
+router,math-hard-02,Analyze carefully: calculate 46 * 23 before answering.,strong,mock-strong,1058,calculator,3,True,True,True,True,5e-05
+router,math-hard-03,Analyze carefully: calculate 125 * 16 before answering.,strong,mock-strong,2000,calculator,3,True,True,True,True,5e-05
+router,math-hard-04,Analyze carefully: calculate 87 * 34 before answering.,strong,mock-strong,2958,calculator,3,True,True,True,True,5e-05
+router,math-hard-05,Analyze carefully: calculate 209 * 15 before answering.,strong,mock-strong,3135,calculator,3,True,True,True,True,5e-05
