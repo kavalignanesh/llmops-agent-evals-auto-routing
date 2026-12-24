@@ -79,6 +79,11 @@ def create_app(service: GatewayService | None = None) -> FastAPI:
     async def health() -> dict[str, str]:
         return {"status": "ok", "provider": service.provider.model_name}
 
+    @app.get("/ready")
+    async def readiness() -> dict[str, str]:
+        service.usage_store.summary()
+        return {"status": "ready"}
+
     @app.get("/", include_in_schema=False)
     async def dashboard() -> FileResponse:
         return FileResponse(Path(__file__).parent / "static" / "index.html")
