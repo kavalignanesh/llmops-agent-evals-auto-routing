@@ -2,9 +2,10 @@
 
 import logging
 import os
+import sqlite3
 from pathlib import Path
 
-from fastapi import FastAPI, Request
+from fastapi import FastAPI, HTTPException, Request
 from fastapi.responses import FileResponse, JSONResponse
 from dotenv import load_dotenv
 
@@ -81,7 +82,10 @@ def create_app(service: GatewayService | None = None) -> FastAPI:
 
     @app.get("/ready")
     async def readiness() -> dict[str, str]:
-        service.usage_store.summary()
+        try:
+            service.usage_store.summary()
+        except sqlite3.Error as error:
+            raise HTTPException(status_code=503, detail="Usage storage is unavailable.") from error
         return {"status": "ready"}
 
     @app.get("/", include_in_schema=False)
