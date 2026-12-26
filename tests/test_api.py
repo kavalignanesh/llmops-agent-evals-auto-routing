@@ -18,6 +18,20 @@ def client(tmp_path):
         yield test_client
 
 
+def test_readiness_checks_usage_storage(client, monkeypatch):
+    response = client.get("/ready")
+    assert response.status_code == 200
+    assert response.json() == {"status": "ready"}
+
+    def unavailable():
+        raise sqlite3.OperationalError("database unavailable")
+
+    monkeypatch.setattr(client.app.state.gateway_service.usage_store, "summary", unavailable)
+    response = client.get("/ready")
+    assert response.status_code == 503
+    assert response.json() == {"detail": "Usage storage is unavailable."}
+
+
 def test_chat_returns_a_mock_reply_and_records_usage(client):
     response = client.post(
         "/v1/chat",
