@@ -3,6 +3,7 @@
 import asyncio
 import hashlib
 import json
+import math
 import time
 from collections import OrderedDict
 from dataclasses import dataclass, replace
@@ -171,10 +172,12 @@ class RuleBasedRouter:
         retry_backoff_seconds: float = 0.05,
         strong_prompt_length: int = 600,
     ) -> None:
-        if max_retries < 0:
-            raise ValueError("max_retries must be zero or greater.")
-        if retry_backoff_seconds < 0:
-            raise ValueError("retry_backoff_seconds must be zero or greater.")
+        if isinstance(max_retries, bool) or not isinstance(max_retries, int) or max_retries < 0:
+            raise ValueError("max_retries must be a non-negative integer.")
+        if not math.isfinite(retry_backoff_seconds) or retry_backoff_seconds < 0:
+            raise ValueError("retry_backoff_seconds must be finite and non-negative.")
+        if isinstance(strong_prompt_length, bool) or not isinstance(strong_prompt_length, int) or strong_prompt_length < 1:
+            raise ValueError("strong_prompt_length must be a positive integer.")
         self.cheap_provider = cheap_provider
         self.strong_provider = strong_provider
         self.max_retries = max_retries
@@ -254,10 +257,10 @@ class InMemoryResponseCache:
         ttl_seconds: float = 300.0,
         max_entries: int = 512,
     ) -> None:
-        if ttl_seconds <= 0:
-            raise ValueError("ttl_seconds must be positive.")
-        if max_entries < 1:
-            raise ValueError("max_entries must be at least one.")
+        if not math.isfinite(ttl_seconds) or ttl_seconds <= 0:
+            raise ValueError("ttl_seconds must be finite and positive.")
+        if isinstance(max_entries, bool) or not isinstance(max_entries, int) or max_entries < 1:
+            raise ValueError("max_entries must be a positive integer.")
         self.provider = provider
         self.ttl_seconds = ttl_seconds
         self.max_entries = max_entries
